@@ -1,0 +1,1209 @@
+<!DOCTYPE html>
+<html lang="ka">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript ფუნდამენტური საფუძვლები და სქოუფი</title>
+    <script src="script.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 JavaScript ფუნდამენტური საფუძვლები და სქოუფი</h1>
+            <p class="subtitle">სესია 2: JavaScript-ის ძირითადი კონცეფციების დაუფლება</p>
+        </header>
+
+        <nav>
+            <button class="nav-btn active" onclick="showSection('scope')">სქოუფი და ჰოისტინგი</button>
+            <button class="nav-btn" onclick="showSection('closures')">კლოჟერები</button>
+            <button class="nav-btn" onclick="showSection('destructuring')">დესტრუქტურიზაცია</button>
+            <button class="nav-btn" onclick="showSection('spread')">Rest & Spread</button>
+            <button class="nav-btn" onclick="showSection('arrow')">Arrow ფუნქციები</button>
+            <button class="nav-btn" onclick="showSection('modules')">მოდულები</button>
+            <button class="nav-btn" onclick="showSection('async-defer')">Async & Defer</button>
+            <button class="nav-btn" onclick="showSection('practice')">პრაქტიკული დავალებები</button>
+            <button class="nav-btn" onclick="showSection('homework')">სახლის დავალება</button>
+        </nav>
+
+        <div class="content">
+            <!-- სქოუფი და ჰოისტინგი სექცია -->
+            <div id="scope" class="section active">
+                <h2>🎯 სქოუფი, სქოუფის ჯაჭვი და ჰოისტინგი</h2>
+
+                <h3>რა არის სქოუფი?</h3>
+                <p>სქოუფი განსაზღვრავს, თუ სად შეიძლება წვდომა ცვლადებზე თქვენს კოდში. ფიქრობთ მასზე, როგორც ცვლადების
+                    "ხილვადობაზე".</p>
+
+                <h3>სქოუფის ტიპები</h3>
+
+                <h4>1. გლობალური სქოუფი</h4>
+                <p>ფუნქციის გარეთ გამოცხადებული ცვლადები გლობალურ სქოუფშია და მათზე წვდომა შესაძლებელია ყველგან.</p>
+                <div class="code-block">let globalVar = "მე ვარ გლობალური";
+
+                    function test() {
+                    console.log(globalVar); // ხელმისაწვდომია
+                    }
+
+                    console.log(globalVar); // ხელმისაწვდომია</div>
+
+                <h4>2. ფუნქციის სქოუფი</h4>
+                <p>ფუნქციის შიგნით <span class="highlight">var</span>-ით გამოცხადებული ცვლადები ხელმისაწვდომია მხოლოდ იმ
+                    ფუნქციის შიგნით.</p>
+                <div class="code-block">function myFunction() {
+                    var functionScoped = "მხოლოდ ფუნქციის შიგნით";
+                    console.log(functionScoped); // მუშაობს
+                    }
+
+                    myFunction();
+                    // console.log(functionScoped); // შეცდომა!</div>
+
+                <h4>3. ბლოკის სქოუფი</h4>
+                <p><span class="highlight">let</span>-ით და <span class="highlight">const</span>-ით გამოცხადებული
+                    ცვლადები ხელმისაწვდომია მხოლოდ იმ ბლოკის <code>{}</code> შიგნით, სადაც ისინი განსაზღვრულია.</p>
+                <div class="code-block">if (true) {
+                    let blockScoped = "მხოლოდ ამ ბლოკში";
+                    const alsoBlockScoped = "მეც!";
+                    var notBlockScoped = "მე ვარ ფუნქციის სქოუფში";
+
+                    console.log(blockScoped); // მუშაობს
+                    }
+
+                    // console.log(blockScoped); // შეცდომა!
+                    console.log(notBlockScoped); // მუშაობს (var არ არის ბლოკის სქოუფში)</div>
+
+                <h3>ლექსიკური სქოუფი</h3>
+                <p>JavaScript იყენებს ლექსიკურ სქოუფს, რაც ნიშნავს, რომ შიდა ფუნქციებს აქვთ წვდომა გარე სქოუფის
+                    ცვლადებზე.</p>
+                <div class="code-block">function outer() {
+                    let outerVar = "მე ვარ გარედან";
+
+                    function inner() {
+                    let innerVar = "მე ვარ შიდა ფუნქციიდან";
+                    console.log(outerVar); // შეუძლია წვდომა გარე ცვლადზე
+                    console.log(innerVar); // შეუძლია წვდომა საკუთარ ცვლადზე
+                    }
+
+                    inner();
+                    // console.log(innerVar); // შეცდომა! ვერ მოხვდება შიდა ცვლადზე
+                    }
+
+                    outer();</div>
+
+                <h3>სქოუფის ჯაჭვი</h3>
+                <p>როდესაც JavaScript ეძებს ცვლადს, ის ჯერ მიმდინარე სქოუფში ეძებს, შემდეგ გადადის გარე სქოუფებში, სანამ
+                    არ იპოვის ცვლადს ან არ მიაღწევს გლობალურ სქოუფს.</p>
+                <div class="code-block">let level1 = "გლობალური";
+
+                    function firstLevel() {
+                    let level2 = "პირველი";
+
+                    function secondLevel() {
+                    let level3 = "მეორე";
+
+                    function thirdLevel() {
+                    let level4 = "მესამე";
+
+                    // შეუძლია წვდომა ყველა დონეზე
+                    console.log(level4); // მესამე
+                    console.log(level3); // მეორე
+                    console.log(level2); // პირველი
+                    console.log(level1); // გლობალური
+                    }
+
+                    thirdLevel();
+                    }
+
+                    secondLevel();
+                    }
+
+                    firstLevel();</div>
+
+                <h3>ჰოისტინგი</h3>
+                <p><span class="highlight">ჰოისტინგი</span> არის JavaScript-ის ქცევა, რომელიც გადააქვს დეკლარაციებს მათი
+                    სქოუფის თავში კოდის შესრულებამდე.</p>
+
+                <h4>ცვლადის ჰოისტინგი</h4>
+                <div class="code-block">// რას წერთ:
+                    console.log(myVar); // undefined (არა შეცდომა!)
+                    var myVar = 5;
+
+                    // როგორ ინტერპრეტირებს JavaScript:
+                    var myVar;
+                    console.log(myVar); // undefined
+                    myVar = 5;</div>
+
+                <div class="warning">
+                    <strong>⚠️ გაფრთხილება:</strong> <code>let</code> და <code>const</code> ჰოისტინგდება, მაგრამ არ
+                    ინიციალიზდება. მათზე წვდომა დეკლარაციამდე იწვევს ReferenceError-ს (Temporal Dead Zone).
+                </div>
+
+                <div class="code-block">// console.log(myLet); // ReferenceError!
+                    let myLet = 10;
+
+                    // console.log(myConst); // ReferenceError!
+                    const myConst = 20;</div>
+
+                <h4>ფუნქციის ჰოისტინგი</h4>
+                <div class="code-block">// ფუნქციის დეკლარაციები სრულად ჰოისტინგდება
+                    sayHello(); // მუშაობს!
+
+                    function sayHello() {
+                    console.log("გამარჯობა!");
+                    }
+
+                    // ფუნქციის გამონათქვამები არ ჰოისტინგდება
+                    // sayGoodbye(); // შეცდომა!
+                    const sayGoodbye = function() {
+                    console.log("ნახვამდის!");
+                    };</div>
+
+                <div class="try-it">
+                    <h4>სცადეთ: სქოუფის ჯაჭვი</h4>
+                    <button class="run-code" onclick="runScopeDemo()">სქოუფის დემო</button>
+                    <div id="scope-output" class="output" style="margin-top: 10px;"></div>
+                </div>
+            </div>
+
+            <!-- კლოჟერები სექცია -->
+            <div id="closures" class="section">
+                <h2>🔒 კლოჟერები</h2>
+
+                <h3>რა არის კლოჟერი?</h3>
+                <p><span class="highlight">კლოჟერი</span> არის ფუნქცია, რომელსაც აქვს წვდომა თავისი გარე (enclosing)
+                    სქოუფის ცვლადებზე, მაშინაც კი, როდესაც გარე ფუნქცია უკვე დასრულდა.</p>
+
+                <div class="note">
+                    <strong>💡 მთავარი პუნქტი:</strong> კლოჟერები საშუალებას აძლევს ფუნქციებს "გაიხსენონ" გარემო, სადაც
+                    ისინი შეიქმნენ.
+                </div>
+
+                <h3>ბაზისური კლოჟერის მაგალითი</h3>
+                <div class="code-block">function outer() {
+                    let counter = 0;
+
+                    function inner() {
+                    counter++;
+                    console.log(counter);
+                    }
+
+                    return inner;
+                    }
+
+                    const increment = outer();
+                    increment(); // 1
+                    increment(); // 2
+                    increment(); // 3
+                    // შიდა ფუნქცია "იხსენებს" counter-ს!</div>
+
+                <h3>პრაქტიკული გამოყენება: პრივატული ცვლადები</h3>
+                <div class="code-block">function createBankAccount(initialBalance) {
+                    let balance = initialBalance; // პრივატული ცვლადი
+
+                    return {
+                    deposit: function(amount) {
+                    balance += amount;
+                    return balance;
+                    },
+                    withdraw: function(amount) {
+                    if (amount <= balance) { balance -=amount; return balance; } return "არასაკმარისი თანხა" ; },
+                        getBalance: function() { return balance; } }; } const myAccount=createBankAccount(100);
+                        console.log(myAccount.deposit(50)); // 150 console.log(myAccount.withdraw(30)); // 120
+                        console.log(myAccount.getBalance()); // 120 // console.log(myAccount.balance); // undefined
+                        (პრივატულია!)</div>
+
+                        <h3>კლოჟერები ციკლებში (ხშირი საინტერვიუო შეკითხვა)</h3>
+                        <div class="code-block">// პრობლემა: var-ის გამოყენება
+                            for (var i = 0; i < 3; i++) { setTimeout(function() { console.log(i); // ბეჭდავს 3, 3, 3 },
+                                1000); } // გადაწყვეტა 1: let-ის გამოყენება (ბლოკის სქოუფი) for (let i=0; i < 3; i++) {
+                                setTimeout(function() { console.log(i); // ბეჭდავს 0, 1, 2 }, 1000); } // გადაწყვეტა 2:
+                                კლოჟერის გამოყენება for (var i=0; i < 3; i++) { (function(j) { setTimeout(function() {
+                                console.log(j); // ბეჭდავს 0, 1, 2 }, 1000); })(i); }</div>
+
+                                <div class="try-it">
+                                    <h4>სცადეთ: შექმენით Counter</h4>
+                                    <button class="run-code" onclick="runClosureDemo()">კლოჟერის დემო</button>
+                                    <div id="closure-output" class="output" style="margin-top: 10px;"></div>
+                                </div>
+                        </div>
+
+                        <!-- დესტრუქტურიზაცია სექცია -->
+                        <div id="destructuring" class="section">
+                            <h2>📦 დესტრუქტურიზაცია</h2>
+
+                            <h3>მასივის დესტრუქტურიზაცია</h3>
+                            <p>მნიშვნელობების ამოღება მასივებიდან ცალკეულ ცვლადებში.</p>
+
+                            <div class="code-block">// ბაზისური მასივის დესტრუქტურიზაცია
+                                const colors = ["წითელი", "მწვანე", "ლურჯი"];
+                                const [first, second, third] = colors;
+
+                                console.log(first); // "წითელი"
+                                console.log(second); // "მწვანე"
+                                console.log(third); // "ლურჯი"
+
+                                // ელემენტების გამოტოვება
+                                const [primary, , tertiary] = colors;
+                                console.log(primary); // "წითელი"
+                                console.log(tertiary); // "ლურჯი"
+
+                                // ნაგულისხმევი მნიშვნელობები
+                                const [a, b, c, d = "ყვითელი"] = colors;
+                                console.log(d); // "ყვითელი"
+
+                                // Rest პატერნი
+                                const numbers = [1, 2, 3, 4, 5];
+                                const [one, two, ...rest] = numbers;
+                                console.log(one); // 1
+                                console.log(two); // 2
+                                console.log(rest); // [3, 4, 5]
+
+                                // ცვლადების გაცვლა
+                                let x = 10, y = 20;
+                                [x, y] = [y, x];
+                                console.log(x, y); // 20 10</div>
+
+                            <h3>ობიექტის დესტრუქტურიზაცია</h3>
+                            <p>თვისებების ამოღება ობიექტებიდან ცვლადებში.</p>
+
+                            <div class="code-block">// ბაზისური ობიექტის დესტრუქტურიზაცია
+                                const person = {
+                                name: "გიორგი",
+                                age: 30,
+                                city: "თბილისი"
+                                };
+
+                                const { name, age, city } = person;
+                                console.log(name); // "გიორგი"
+                                console.log(age); // 30
+
+                                // ცვლადების გადარქმევა
+                                const { name: fullName, age: years } = person;
+                                console.log(fullName); // "გიორგი"
+                                console.log(years); // 30
+
+                                // ნაგულისხმევი მნიშვნელობები
+                                const { name, age, country = "საქართველო" } = person;
+                                console.log(country); // "საქართველო"
+
+                                // ჩადგმული დესტრუქტურიზაცია
+                                const student = {
+                                id: 1,
+                                info: {
+                                name: "ანა",
+                                grades: {
+                                math: 95,
+                                english: 88
+                                }
+                                }
+                                };
+
+                                const { info: { name: studentName, grades: { math } } } = student;
+                                console.log(studentName); // "ანა"
+                                console.log(math); // 95
+
+                                // Rest ობიექტებში
+                                const { name: n, ...otherInfo } = person;
+                                console.log(n); // "გიორგი"
+                                console.log(otherInfo); // { age: 30, city: "თბილისი" }</div>
+
+                            <h3>ფუნქციის პარამეტრების დესტრუქტურიზაცია</h3>
+                            <div class="code-block">// მასივის დესტრუქტურიზაცია პარამეტრებში
+                                function printCoordinates([x, y]) {
+                                console.log(`X: ${x}, Y: ${y}`);
+                                }
+                                printCoordinates([10, 20]); // X: 10, Y: 20
+
+                                // ობიექტის დესტრუქტურიზაცია პარამეტრებში
+                                function createUser({ name, age = 18, role = "მომხმარებელი" }) {
+                                return {
+                                name,
+                                age,
+                                role,
+                                createdAt: new Date()
+                                };
+                                }
+
+                                const user = createUser({ name: "ნინო", age: 25 });
+                                console.log(user);</div>
+
+                            <div class="try-it">
+                                <h4>სცადეთ: დესტრუქტურიზაცია</h4>
+                                <button class="run-code" onclick="runDestructuringDemo()">დესტრუქტურიზაციის
+                                    დემო</button>
+                                <div id="destructuring-output" class="output" style="margin-top: 10px;"></div>
+                            </div>
+                        </div>
+
+                        <!-- REST & SPREAD სექცია -->
+                        <div id="spread" class="section">
+                            <h2>✨ Rest და Spread ოპერატორები</h2>
+
+                            <h3>Rest პარამეტრი (...)</h3>
+                            <p>აგროვებს მრავალ ელემენტს მასივში. გამოიყენება ფუნქციის პარამეტრებში და
+                                დესტრუქტურიზაციაში.</p>
+
+                            <div class="code-block">// Rest ფუნქციის პარამეტრებში
+                                function sum(...numbers) {
+                                return numbers.reduce((total, num) => total + num, 0);
+                                }
+
+                                console.log(sum(1, 2, 3)); // 6
+                                console.log(sum(1, 2, 3, 4, 5)); // 15
+
+                                // Rest უნდა იყოს ბოლო პარამეტრი
+                                function greet(greeting, ...names) {
+                                return `${greeting} ${names.join(", ")}!`;
+                                }
+
+                                console.log(greet("გამარჯობა", "ანა", "გიორგი", "ნინო"));
+                                // "გამარჯობა ანა, გიორგი, ნინო!"
+
+                                // Rest დესტრუქტურიზაციაში
+                                const [first, ...others] = [1, 2, 3, 4, 5];
+                                console.log(first); // 1
+                                console.log(others); // [2, 3, 4, 5]</div>
+
+                            <h3>Spread ოპერატორი (...)</h3>
+                            <p>აფართოებს iterable-ს (მასივი, სტრიქონი, ობიექტი) ცალკეულ ელემენტებად.</p>
+
+                            <div class="code-block">// Spread მასივებთან
+                                const arr1 = [1, 2, 3];
+                                const arr2 = [4, 5, 6];
+
+                                // მასივების გაერთიანება
+                                const combined = [...arr1, ...arr2];
+                                console.log(combined); // [1, 2, 3, 4, 5, 6]
+
+                                // მასივის კოპირება (წვრილი კოპია)
+                                const copy = [...arr1];
+                                copy.push(4);
+                                console.log(arr1); // [1, 2, 3] (უცვლელი)
+                                console.log(copy); // [1, 2, 3, 4]
+
+                                // Spread ფუნქციის არგუმენტებად
+                                const numbers = [5, 2, 8, 1, 9];
+                                console.log(Math.max(...numbers)); // 9
+
+                                // Spread სტრიქონებთან
+                                const str = "გამარჯობა";
+                                const chars = [...str];
+                                console.log(chars); // ["გ", "ა", "მ", "ა", "რ", "ჯ", "ო", "ბ", "ა"]</div>
+
+                            <h3>Spread ობიექტებთან</h3>
+                            <div class="code-block">// ობიექტის კოპირება
+                                const original = { a: 1, b: 2 };
+                                const clone = { ...original };
+                                console.log(clone); // { a: 1, b: 2 }
+
+                                // ობიექტების შერწყმა
+                                const obj1 = { a: 1, b: 2 };
+                                const obj2 = { c: 3, d: 4 };
+                                const merged = { ...obj1, ...obj2 };
+                                console.log(merged); // { a: 1, b: 2, c: 3, d: 4 }
+
+                                // თვისებების გადაფარვა
+                                const defaults = { theme: "ღია", language: "ქართული" };
+                                const userSettings = { theme: "მუქი" };
+                                const settings = { ...defaults, ...userSettings };
+                                console.log(settings); // { theme: "მუქი", language: "ქართული" }
+
+                                // თვისებების დამატება
+                                const user = { name: "ანა", age: 25 };
+                                const employee = { ...user, id: 123, department: "IT" };
+                                console.log(employee);
+                                // { name: "ანა", age: 25, id: 123, department: "IT" }</div>
+
+                            <div class="note">
+                                <strong>💡 გახსოვდეთ:</strong> Rest <em>აგროვებს</em>, Spread <em>აფართოებს</em>!
+                            </div>
+
+                            <div class="try-it">
+                                <h4>სცადეთ: Rest & Spread</h4>
+                                <button class="run-code" onclick="runSpreadDemo()">Rest/Spread დემო</button>
+                                <div id="spread-output" class="output" style="margin-top: 10px;"></div>
+                            </div>
+                        </div>
+
+                        <!-- ARROW ფუნქციები სექცია -->
+                        <div id="arrow" class="section">
+                            <h2>🎯 Arrow ფუნქციები - ღრმა ანალიზი</h2>
+
+                            <h3>სინტაქსის ვარიაციები</h3>
+                            <div class="code-block">// ტრადიციული ფუნქცია
+                                function add(a, b) {
+                                return a + b;
+                                }
+
+                                // Arrow ფუნქცია - სრული სინტაქსი
+                                const add = (a, b) => {
+                                return a + b;
+                                };
+
+                                // შემოკლებული სინტაქსი (implicit return)
+                                const add = (a, b) => a + b;
+
+                                // ერთი პარამეტრი (ფრჩხილები არ სჭირდება)
+                                const square = x => x * x;
+
+                                // პარამეტრების გარეშე
+                                const greet = () => "გამარჯობა!";
+
+                                // ობიექტის დაბრუნება (შეფუთეთ ფრჩხილებში)
+                                const makePerson = (name, age) => ({ name, age });</div>
+
+                            <h3>მთავარი განსხვავება: "this" binding</h3>
+                            <p>Arrow ფუნქციებს არ აქვთ საკუთარი <code>this</code>. ისინი იღებენ <code>this</code>-ს
+                                გარემომცველი სქოუფიდან (ლექსიკური this).</p>
+
+                            <div class="code-block">// ტრადიციული ფუნქცია
+                                const obj1 = {
+                                name: "ჩვეულებრივი",
+                                sayHello: function() {
+                                console.log(`გამარჯობა, მე ვარ ${this.name}`);
+                                }
+                                };
+                                obj1.sayHello(); // "გამარჯობა, მე ვარ ჩვეულებრივი"
+
+                                // Arrow ფუნქცია
+                                const obj2 = {
+                                name: "Arrow",
+                                sayHello: () => {
+                                console.log(`გამარჯობა, მე ვარ ${this.name}`);
+                                }
+                                };
+                                obj2.sayHello(); // "გამარჯობა, მე ვარ undefined" (this მიუთითებს გარე სქოუფზე!)
+
+                                // პრაქტიკული გამოყენება: callback-ები
+                                class Counter {
+                                constructor() {
+                                this.count = 0;
+                                }
+
+                                // Arrow ფუნქციის გამოყენებით ინარჩუნებს "this"-ს
+                                startCounting() {
+                                setInterval(() => {
+                                this.count++;
+                                console.log(this.count);
+                                }, 1000);
+                                }
+
+                                // ტრადიციული ფუნქცია დაკარგავს "this"-ს
+                                startCountingBroken() {
+                                setInterval(function() {
+                                this.count++; // შეცდომა! "this" არ არის Counter
+                                console.log(this.count);
+                                }, 1000);
+                                }
+                                }</div>
+
+                            <h3>როდის არ უნდა გამოიყენოთ Arrow ფუნქციები</h3>
+                            <div class="code-block">// ❌ ობიექტის მეთოდები (სჭირდებათ დინამიური this)
+                                const person = {
+                                name: "ანა",
+                                greet: () => {
+                                console.log(`გამარჯობა, მე ვარ ${this.name}`); // არ იმუშავებს!
+                                }
+                                };
+
+                                // ✅ გამოიყენეთ ჩვეულებრივი ფუნქცია
+                                const person2 = {
+                                name: "ანა",
+                                greet: function() {
+                                console.log(`გამარჯობა, მე ვარ ${this.name}`); // მუშაობს!
+                                }
+                                // ან გამოიყენეთ შემოკლებული ფორმა:
+                                // greet() { ... }
+                                };
+
+                                // ❌ როგორც კონსტრუქტორები
+                                const Person = (name) => {
+                                this.name = name;
+                                };
+                                // new Person("ანა"); // შეცდომა!
+
+                                // ❌ როდესაც გჭირდებათ arguments ობიექტი
+                                const func = () => {
+                                console.log(arguments); // შეცდომა!
+                                };
+
+                                // ✅ გამოიყენეთ rest პარამეტრები
+                                const func2 = (...args) => {
+                                console.log(args); // მუშაობს!
+                                };</div>
+
+                            <h3>შედარების ცხრილი</h3>
+                            <table>
+                                <tr>
+                                    <th>მახასიათებელი</th>
+                                    <th>ჩვეულებრივი ფუნქცია</th>
+                                    <th>Arrow ფუნქცია</th>
+                                </tr>
+                                <tr>
+                                    <td><code>this</code> binding</td>
+                                    <td>დინამიური (დამოკიდებულია გამოძახებაზე)</td>
+                                    <td>ლექსიკური (გარე სქოუფიდან)</td>
+                                </tr>
+                                <tr>
+                                    <td><code>arguments</code> ობიექტი</td>
+                                    <td>კი</td>
+                                    <td>არა (გამოიყენეთ rest პარამეტრები)</td>
+                                </tr>
+                                <tr>
+                                    <td>კონსტრუქტორი</td>
+                                    <td>შეიძლება <code>new</code>-ით</td>
+                                    <td>ვერ გამოიყენებთ <code>new</code>-ით</td>
+                                </tr>
+                                <tr>
+                                    <td>ჰოისტინგი</td>
+                                    <td>კი (დეკლარაციები)</td>
+                                    <td>არა (გამონათქვამები)</td>
+                                </tr>
+                                <tr>
+                                    <td>სინტაქსი</td>
+                                    <td>უფრო ვრცელი</td>
+                                    <td>უფრო შემოკლებული</td>
+                                </tr>
+                            </table>
+
+                            <div class="try-it">
+                                <h4>სცადეთ: Arrow ფუნქციები</h4>
+                                <button class="run-code" onclick="runArrowDemo()">Arrow ფუნქციის დემო</button>
+                                <div id="arrow-output" class="output" style="margin-top: 10px;"></div>
+                            </div>
+                        </div>
+
+                        <!-- მოდულები სექცია -->
+                        <div id="modules" class="section">
+                            <h2>📦 მოდულური JavaScript</h2>
+
+                            <h3>რატომ გამოვიყენოთ მოდულები?</h3>
+                            <ul>
+                                <li><strong>ორგანიზაცია:</strong> კოდის დაყოფა ლოგიკურ, მართვად ფაილებად</li>
+                                <li><strong>ხელახალი გამოყენება:</strong> კოდის იმპორტი რამდენიმე ფაილში</li>
+                                <li><strong>ინკაფსულაცია:</strong> ცვლადების პრივატულად შენახვა ნაგულისხმევად</li>
+                                <li><strong>მოვლა-პატრონობა:</strong> უფრო ადვილი დებაგი და განახლება</li>
+                            </ul>
+
+                            <h3>Export სინტაქსი</h3>
+                            <div class="code-block">// დასახელებული export-ები (math.js)
+                                export const PI = 3.14159;
+
+                                export function add(a, b) {
+                                return a + b;
+                                }
+
+                                export function multiply(a, b) {
+                                return a * b;
+                                }
+
+                                // რამდენიმეს ერთად export-ი
+                                const subtract = (a, b) => a - b;
+                                const divide = (a, b) => a / b;
+                                export { subtract, divide };
+
+                                // Export alias-ით
+                                function square(x) {
+                                return x * x;
+                                }
+                                export { square as sq };
+
+                                // Default export (მხოლოდ ერთი ფაილში)
+                                export default function calculate(operation, a, b) {
+                                switch(operation) {
+                                case '+': return a + b;
+                                case '-': return a - b;
+                                case '*': return a * b;
+                                case '/': return a / b;
+                                }
+                                }</div>
+
+                            <h3>Import სინტაქსი</h3>
+                            <div class="code-block">// დასახელებული export-ების import-ი
+                                import { add, multiply } from './math.js';
+
+                                // Import alias-ით
+                                import { add as addition, sq as square } from './math.js';
+
+                                // ყველას import-ი namespace-ად
+                                import * as MathUtils from './math.js';
+                                console.log(MathUtils.add(2, 3));
+                                console.log(MathUtils.PI);
+
+                                // Default export-ის import-ი
+                                import calculate from './math.js';
+
+                                // Default და დასახელებულების ერთად
+                                import calculate, { add, PI } from './math.js';
+
+                                // Import მხოლოდ გვერდითი ეფექტებისთვის
+                                import './setup.js';</div>
+
+                            <h3>მოდულის პატერნები</h3>
+                            <div class="code-block">// user.js - მოდულის სტრუქტურის მაგალითი
+                                const API_URL = 'https://api.example.com'; // პრივატული
+
+                                let cache = {}; // პრივატული
+
+                                export class User {
+                                constructor(name, email) {
+                                this.name = name;
+                                this.email = email;
+                                }
+
+                                greet() {
+                                return `გამარჯობა, ${this.name}!`;
+                                }
+                                }
+
+                                export function fetchUser(id) {
+                                if (cache[id]) {
+                                return Promise.resolve(cache[id]);
+                                }
+
+                                return fetch(`${API_URL}/users/${id}`)
+                                .then(res => res.json())
+                                .then(data => {
+                                cache[id] = data;
+                                return data;
+                                });
+                                }
+
+                                export const userHelpers = {
+                                validateEmail(email) {
+                                return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+                                },
+                                formatName(name) {
+                                return name.trim().toLowerCase();
+                                }
+                                };
+
+                                export default User;</div>
+
+                            <h3>მოდულების გამოყენება HTML-ში</h3>
+                            <div class="code-block">&lt;!-- უნდა გამოიყენოთ type="module" --&gt;
+                                &lt;script type="module"&gt;
+                                import { add } from './math.js';
+                                console.log(add(5, 3));
+                                &lt;/script&gt;
+
+                                &lt;!-- მოდულები ნაგულისხმევად defer-ებულია --&gt;
+                                &lt;script type="module" src="main.js"&gt;&lt;/script&gt;</div>
+
+                            <div class="note">
+                                <strong>💡 მოდულის მახასიათებლები:</strong>
+                                <ul>
+                                    <li>ავტომატურად strict mode-ში</li>
+                                    <li>აქვთ საკუთარი სქოუფი (არა გლობალური)</li>
+                                    <li>ნაგულისხმევად defer-ებულია</li>
+                                    <li>სრულდება მხოლოდ ერთხელ, მაშინაც კი თუ რამდენჯერმე იმპორტირდება</li>
+                                    <li>მხარს უჭერს top-level <code>await</code>-ს</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- ASYNC & DEFER სექცია -->
+                        <div id="async-defer" class="section">
+                            <h2>⚡ Async და Defer ატრიბუტები</h2>
+
+                            <h3>პრობლემა: ბლოკირების სკრიპტები</h3>
+                            <p>ნაგულისხმევად, როდესაც ბრაუზერი წააწყდება <code>&lt;script&gt;</code> თეგს, ის წყვეტს
+                                HTML-ის პარსინგს, ჩამოტვირთავს სკრიპტს, ასრულებს მას, შემდეგ აგრძელებს პარსინგს.</p>
+
+                            <div class="code-block">&lt;!-- ჩვეულებრივი სკრიპტი - ბლოკავს პარსინგს --&gt;
+                                &lt;script src="script.js"&gt;&lt;/script&gt;</div>
+
+                            <h3>გადაწყვეტა 1: defer ატრიბუტი</h3>
+                            <p>ჩამოტვირთავს სკრიპტს პარალელურად HTML პარსინგთან, მაგრამ ასრულებს პარსინგის დასრულების
+                                შემდეგ.</p>
+
+                            <div class="code-block">&lt;!-- სკრიპტი ჩამოიტვირთება ფონურად --&gt;
+                                &lt;!-- შესრულდება HTML-ის სრული პარსინგის შემდეგ --&gt;
+                                &lt;!-- ინარჩუნებს შესრულების რიგითობას --&gt;
+                                &lt;script defer src="script.js"&gt;&lt;/script&gt;</div>
+
+                            <h3>გადაწყვეტა 2: async ატრიბუტი</h3>
+                            <p>ჩამოტვირთავს სკრიპტს პარალელურად, მაგრამ ასრულებს როგორც კი ჩამოიტვირთება (შეიძლება
+                                შეაფერხოს პარსინგი).</p>
+
+                            <div class="code-block">&lt;!-- სკრიპტი ჩამოიტვირთება ფონურად --&gt;
+                                &lt;!-- შესრულდება როგორც კი მზად არის --&gt;
+                                &lt;!-- რიგითობა არ არის გარანტირებული --&gt;
+                                &lt;script async src="script.js"&gt;&lt;/script&gt;</div>
+
+                            <h3>შედარების ცხრილი</h3>
+                            <table>
+                                <tr>
+                                    <th>ატრიბუტი</th>
+                                    <th>ჩამოტვირთვა</th>
+                                    <th>შესრულება</th>
+                                    <th>რიგითობა</th>
+                                    <th>გამოყენება</th>
+                                </tr>
+                                <tr>
+                                    <td>არც ერთი</td>
+                                    <td>ბლოკავს პარსინგს</td>
+                                    <td>დაუყოვნებლივ</td>
+                                    <td>თანმიმდევრული</td>
+                                    <td>კრიტიკული სკრიპტები</td>
+                                </tr>
+                                <tr>
+                                    <td><code>defer</code></td>
+                                    <td>პარალელური</td>
+                                    <td>პარსინგის შემდეგ</td>
+                                    <td>თანმიმდევრული</td>
+                                    <td>უმეტესი სკრიპტები</td>
+                                </tr>
+                                <tr>
+                                    <td><code>async</code></td>
+                                    <td>პარალელური</td>
+                                    <td>რაც შეიძლება მალე</td>
+                                    <td>შემთხვევითი</td>
+                                    <td>დამოუკიდებელი სკრიპტები (ანალიტიკა)</td>
+                                </tr>
+                                <tr>
+                                    <td><code>type="module"</code></td>
+                                    <td>პარალელური</td>
+                                    <td>პარსინგის შემდეგ</td>
+                                    <td>თანმიმდევრული</td>
+                                    <td>ES6 მოდულები</td>
+                                </tr>
+                            </table>
+
+                            <h3>ვიზუალური Timeline</h3>
+                            <div class="code-block">ჩვეულებრივი სკრიპტი:
+                                HTML პარსინგი ──────────■ STOP ■──────── გაგრძელება
+                                ↓
+                                ჩამოტვირთვა + შესრულება
+
+                                Defer სკრიპტი:
+                                HTML პარსინგი ────────────────────────────■ დასრულდა
+                                ჩამოტვირთვა ─────────────■ მზადაა
+                                ↓
+                                (ელოდება HTML-ს)
+                                ↓
+                                ყველას შესრულება
+
+                                Async სკრიპტი:
+                                HTML პარსინგი ─────────────■ PAUSE ■───── გაგრძელება
+                                ჩამოტვირთვა ──────■ მზადაა
+                                ↓
+                                დაუყოვნებლივ შესრულება</div>
+
+                            <h3>საუკეთესო პრაქტიკა</h3>
+                            <div class="code-block">&lt;head&gt;
+                                &lt;!-- ✅ გამოიყენეთ defer უმეტესი სკრიპტებისთვის --&gt;
+                                &lt;script defer src="main.js"&gt;&lt;/script&gt;
+                                &lt;script defer src="utils.js"&gt;&lt;/script&gt;
+
+                                &lt;!-- ✅ გამოიყენეთ async დამოუკიდებელი სკრიპტებისთვის --&gt;
+                                &lt;script async src="analytics.js"&gt;&lt;/script&gt;
+
+                                &lt;!-- ✅ მოდულები ავტომატურად defer-ებულია --&gt;
+                                &lt;script type="module" src="app.js"&gt;&lt;/script&gt;
+                                &lt;/head&gt;
+
+                                &lt;body&gt;
+                                &lt;!-- კონტენტი უფრო სწრაფად იტვირთება! --&gt;
+
+                                &lt;!-- ❌ თავიდან აიცილეთ ეს (ბლოკავს რენდერინგს) --&gt;
+                                &lt;!-- &lt;script src="heavy-script.js"&gt;&lt;/script&gt; --&gt;
+                                &lt;/body&gt;</div>
+
+                            <div class="note">
+                                <strong>💡 რეკომენდაცია:</strong> მოათავსეთ სკრიპტები <code>&lt;head&gt;</code>-ში
+                                <code>defer</code>-ით საუკეთესო შესრულებისთვის!
+                            </div>
+                        </div>
+
+                        <!-- პრაქტიკა სექცია -->
+                        <div id="practice" class="section">
+                            <h2>🎓 პრაქტიკული დავალებები (საკლასო)</h2>
+
+                            <div class="practice-box">
+                                <h3>დავალება 1: სქოუფის დეტექტივი (10 წთ)</h3>
+                                <p>რას გამოიტანს ეს კოდი? ახსენით რატომ.</p>
+                                <div class="code-block">let x = 10;
+
+                                    function outer() {
+                                    let x = 20;
+
+                                    function inner() {
+                                    let x = 30;
+                                    console.log(x); // ?
+                                    }
+
+                                    inner();
+                                    console.log(x); // ?
+                                    }
+
+                                    outer();
+                                    console.log(x); // ?</div>
+                                <p><strong>გამოწვევა:</strong> შეცვალეთ კოდი ისე, რომ ყველა console.log გამოიტანოს
+                                    განსხვავებული მნიშვნელობები გლობალური x-დან.</p>
+                            </div>
+
+                            <div class="practice-box">
+                                <h3>დავალება 2: საყიდლების კალათა კლოჟერებით (15 წთ)</h3>
+                                <p>შექმენით საყიდლების კალათა კლოჟერების გამოყენებით, რომელიც:</p>
+                                <ul>
+                                    <li>აქვს პრივატული items მასივი</li>
+                                    <li>შეუძლია დაამატოს ნივთები სახელით და ფასით</li>
+                                    <li>შეუძლია წაშალოს ნივთები სახელით</li>
+                                    <li>შეუძლია დათვალოს საერთო ფასი</li>
+                                    <li>შეუძლია ყველა ნივთის ჩამოთვლა</li>
+                                </ul>
+                                <div class="code-block">function createShoppingCart() {
+                                    // თქვენი კოდი აქ
+                                    let items = [];
+
+                                    return {
+                                    addItem(name, price) {
+                                    // განახორციელეთ
+                                    },
+                                    removeItem(name) {
+                                    // განახორციელეთ
+                                    },
+                                    getTotal() {
+                                    // განახორციელეთ
+                                    },
+                                    listItems() {
+                                    // განახორციელეთ
+                                    }
+                                    };
+                                    }
+
+                                    // ტესტი
+                                    const cart = createShoppingCart();
+                                    cart.addItem("ვაშლი", 1.50);
+                                    cart.addItem("ბანანი", 0.75);
+                                    console.log(cart.getTotal()); // უნდა გამოიტანოს 2.25</div>
+                            </div>
+
+                            <div class="practice-box">
+                                <h3>დავალება 3: დესტრუქტურიზაციის გამოწვევა (10 წთ)</h3>
+                                <p>მოცემული ამ მონაცემებით, გამოიყენეთ დესტრუქტურიზაცია მითითებული მნიშვნელობების
+                                    ამოსაღებად:</p>
+                                <div class="code-block">const data = {
+                                    user: {
+                                    name: "ანა",
+                                    age: 28,
+                                    address: {
+                                    city: "თბილისი",
+                                    country: "საქართველო"
+                                    },
+                                    hobbies: ["კითხვა", "თამაში", "კულინარია"]
+                                    },
+                                    scores: [95, 87, 92, 88, 94]
+                                    };
+
+                                    // ამოიღეთ: name, city, პირველი ჰობი, პირველი და ბოლო ქულა
+                                    // თქვენი კოდი აქ დესტრუქტურიზაციის გამოყენებით</div>
+                            </div>
+
+                            <div class="practice-box">
+                                <h3>დავალება 4: Rest & Spread მაგია (10 წთ)</h3>
+                                <p>დაასრულეთ ეს ფუნქციები:</p>
+                                <div class="code-block">// 1. შექმენით ფუნქცია, რომელიც იღებს ნებისმიერ რაოდენობის
+                                    არგუმენტს
+                                    // და აბრუნებს მათ საშუალოს
+                                    function average(...numbers) {
+                                    // თქვენი კოდი
+                                    }
+
+                                    // 2. შეაერთეთ ეს ობიექტები, მომხმარებლის პარამეტრებით ნაგულისხმევების გადაფარვით
+                                    const defaults = { theme: "ღია", lang: "ქართული", notifications: true };
+                                    const userPrefs = { theme: "მუქი", lang: "ინგლისური" };
+                                    // შექმენით გაერთიანებული config
+
+                                    // 3. შექმენით ამ მასივის კოპია და დაამატეთ 2 ელემენტი დასაწყისში
+                                    const original = [3, 4, 5];
+                                    // შექმენით: [1, 2, 3, 4, 5]</div>
+                            </div>
+
+                            <div class="practice-box">
+                                <h3>დავალება 5: Arrow ფუნქციის კონვერტერი (15 წთ)</h3>
+                                <p>გარდაქმენით ეს Arrow ფუნქციებად (სადაც შესაბამისია):</p>
+                                <div class="code-block">// 1. მარტივი ფუნქცია
+                                    function double(x) {
+                                    return x * 2;
+                                    }
+
+                                    // 2. ობიექტის მეთოდი - უნდა იყოს arrow ფუნქცია?
+                                    const calculator = {
+                                    value: 0,
+                                    add: function(n) {
+                                    this.value += n;
+                                    return this;
+                                    }
+                                    };
+
+                                    // 3. Event handler
+                                    button.addEventListener('click', function() {
+                                    console.log(this); // რა არის 'this'?
+                                    });
+
+                                    // 4. მასივის მეთოდები
+                                    const numbers = [1, 2, 3, 4, 5];
+                                    const doubled = numbers.map(function(n) {
+                                    return n * 2;
+                                    });</div>
+                            </div>
+
+                            <div class="practice-box">
+                                <h3>დავალება 6: გამოასწორეთ ჰოისტინგის ბაგი (10 წთ)</h3>
+                                <p>ამ კოდს აქვს ბაგები ჰოისტინგის გამო. გამოასწორეთ ისინი:</p>
+                                <div class="code-block">console.log(name); // არ უნდა იყოს შეცდომა
+                                    var name = "ანა";
+
+                                    console.log(age); // არ უნდა იყოს შეცდომა
+                                    let age = 25;
+
+                                    greet(); // უნდა იმუშაოს
+                                    function greet() {
+                                    console.log("გამარჯობა!");
+                                    }
+
+                                    sayGoodbye(); // უნდა იმუშაოს
+                                    const sayGoodbye = function() {
+                                    console.log("ნახვამდის!");
+                                    };</div>
+                            </div>
+
+                            <div class="practice-box">
+                                <h3>დავალება 7: მოდულის სიმულაცია (20 წთ)</h3>
+                                <p>შექმენით "ბიბლიოთეკის" მოდულის პატერნი, რომელიც:</p>
+                                <ul>
+                                    <li>აქვს პრივატული წიგნების მონაცემები</li>
+                                    <li>გააჩნია მეთოდები წიგნების დამატებისთვის, წაშლისთვის და ძიებისთვის</li>
+                                    <li>იყენებს კლოჟერებს ინკაფსულაციისთვის</li>
+                                </ul>
+                                <div class="code-block">const Library = (function() {
+                                    // პრივატული მონაცემები
+                                    const books = [];
+
+                                    // პრივატული დამხმარე
+                                    function findBook(title) {
+                                    // განახორციელეთ
+                                    }
+
+                                    // საჯარო API
+                                    return {
+                                    addBook(title, author, year) {
+                                    // განახორციელეთ
+                                    },
+                                    removeBook(title) {
+                                    // განახორციელეთ
+                                    },
+                                    searchByAuthor(author) {
+                                    // განახორციელეთ
+                                    },
+                                    getAllBooks() {
+                                    // განახორციელეთ
+                                    }
+                                    };
+                                    })();
+
+                                    // ტესტი
+                                    Library.addBook("1984", "ორუელი", 1949);
+                                    Library.addBook("საოცარი ახალი სამყარო", "ჰაქსლი", 1932);
+                                    console.log(Library.getAllBooks());</div>
+                            </div>
+                        </div>
+
+                        <!-- სახლის დავალება სექცია -->
+                        <div id="homework" class="section">
+                            <div class="homework">
+                                <h2>📝 სახლის დავალება</h2>
+                                <p><strong>ვადა:</strong> შემდეგ სესიამდე | <strong>სავარაუდო დრო:</strong> 2-3 საათი
+                                </p>
+
+                                <h3>ნაწილი 1: Todo List Manager (60 წთ)</h3>
+                                <p>შექმენით სრული todo ლისტის მენეჯერი კლოჟერების, დესტრუქტურიზაციის და arrow ფუნქციების
+                                    გამოყენებით:</p>
+
+                                <h4>მოთხოვნები:</h4>
+                                <ul>
+                                    <li>გამოიყენეთ closure პრივატული state-ის შესაქმნელად</li>
+                                    <li>თითოეულ todo-ს აქვს: id, text, completed status, priority
+                                        (დაბალი/საშუალო/მაღალი), შექმნის თარიღი</li>
+                                    <li>განახორციელეთ ეს მეთოდები:
+                                        <ul>
+                                            <li><code>addTodo(text, priority)</code> - ამატებს ახალ todo-ს</li>
+                                            <li><code>removeTodo(id)</code> - შლის todo-ს id-ით</li>
+                                            <li><code>toggleTodo(id)</code> - ცვლის completed სტატუსს</li>
+                                            <li><code>getTodos()</code> - აბრუნებს ყველა todo-ს</li>
+                                            <li><code>getByPriority(priority)</code> - ფილტრავს პრიორიტეტით</li>
+                                            <li><code>getCompleted()</code> - აბრუნებს დასრულებულ todo-ებს</li>
+                                            <li><code>getPending()</code> - აბრუნებს დაუსრულებელ todo-ებს</li>
+                                            <li><code>clearCompleted()</code> - შლის ყველა დასრულებულს</li>
+                                        </ul>
+                                    </li>
+                                    <li>გამოიყენეთ arrow ფუნქციები მასივის მეთოდებისთვის (map, filter, და ა.შ.)</li>
+                                    <li>გამოიყენეთ დესტრუქტურიზაცია todo ობიექტებთან მუშაობისას</li>
+                                </ul>
+
+                                <div class="code-block">function createTodoManager() {
+                                    let todos = [];
+                                    let nextId = 1;
+
+                                    return {
+                                    // განახორციელეთ ყველა მეთოდი აქ
+                                    };
+                                    }
+
+                                    // გამოყენების მაგალითი:
+                                    const myTodos = createTodoManager();
+                                    myTodos.addTodo("JavaScript-ის სწავლა", "მაღალი");
+                                    myTodos.addTodo("პროგრამირების პრაქტიკა", "საშუალო");
+                                    myTodos.toggleTodo(1);
+                                    console.log(myTodos.getCompleted());</div>
+
+                                <h3>ნაწილი 2: სქოუფი და ჰოისტინგის ქვიზი (20 წთ)</h3>
+                                <p>იწინასწარმეტყველეთ ამ კოდის ფრაგმენტების შედეგი. დაწერეთ თქვენი პასუხები
+                                    კომენტარებში, შემდეგ გაუშვით შესამოწმებლად:</p>
+
+                                <div class="code-block">// კითხვა 1
+                                    console.log(a);
+                                    var a = 5;
+                                    console.log(a);
+
+                                    // კითხვა 2
+                                    console.log(b);
+                                    let b = 10;
+
+                                    // კითხვა 3
+                                    function test() {
+                                    console.log(x);
+                                    if (true) {
+                                    var x = 20;
+                                    }
+                                    console.log(x);
+                                    }
+                                    test();
+
+                                    // კითხვა 4
+                                    for (var i = 0; i < 3; i++) { setTimeout(()=> console.log(i), 100);
+                                        }
+
+                                        // კითხვა 5
+                                        for (let j = 0; j < 3; j++) { setTimeout(()=> console.log(j), 100);
+                                            }</div>
+
+                                <h3>ნაწილი 3: დესტრუქტურიზაციის პრაქტიკა (30 წთ)</h3>
+                                <p>დაასრულეთ ეს გამოწვევები:</p>
+
+                                <div class="code-block">// გამოწვევა 1: მონაცემების ამოღება
+                                    const response = {
+                                    status: 200,
+                                    data: {
+                                    users: [
+                                    { id: 1, name: "ანა", email: "ana@example.com" },
+                                    { id: 2, name: "გიორგი", email: "giorgi@example.com" }
+                                    ],
+                                    total: 2
+                                    }
+                                    };
+                                    // ამოიღეთ: status, პირველი მომხმარებლის სახელი და email, total
+
+                                    // გამოწვევა 2: ფუნქცია დესტრუქტურირებული პარამეტრებით
+                                    // შექმენით ფუნქცია, რომელიც იღებს config ობიექტს და აბრუნებს ფორმატირებულ სტრიქონს
+                                    // Config: { host, port, protocol = "https", timeout = 5000 }
+
+                                    // გამოწვევა 3: გაცვლა დროებითი ცვლადის გარეშე
+                                    let x = 100, y = 200, z = 300;
+                                    // გაცვალეთ ისე, რომ x=200, y=300, z=100 დესტრუქტურიზაციის გამოყენებით
+
+                                    // გამოწვევა 4: ღრმა დესტრუქტურიზაცია
+                                    const company = {
+                                    name: "TechCorp",
+                                    departments: {
+                                    engineering: {
+                                    employees: [
+                                    { name: "ანა", role: "უფროსი დეველოპერი" },
+                                    { name: "გიორგი", role: "უმცროსი დეველოპერი" }
+                                    ]
+                                    }
+                                    }
+                                    };
+                                    // ამოიღეთ პირველი ინჟინრის სახელი და როლი</div>
+
+                                <h3>ნაწილი 4: მოწინავე Arrow ფუნქციები (30 წთ)</h3>
+                                <p>რეფაქტორინგი და ახსნა:</p>
+
+                                <div class="code-block">// 1. გარდაქმენით ეს კლასი arrow ფუნქციების გამოყენებით სადაც
+                                    შესაბამისია
+                                    class Timer {
+                                    constructor() {
+                                    this.seconds = 0;
+                                    }
+
+                                    start() {
+                                    setInterval(function() {
+                                    this.seconds++;
+                                    this.display();
+                                    }, 1000);
+                                    }
+
+                                    display() {
+                                    console.log(this.seconds);
+                                    }
+                                    }
+
+                                    // 2. შექმენით curry ფუნქცია arrow ფუნქციების გამოყენებით
+                                    // curry(a)(b)(c) უნდა დააბრუნოს a + b + c
+
+                                    // 3. განახორციელეთ pipe ფუნქცია
+                                    // pipe(add1, double, square)(5)
+                                    // უნდა დააბრუნოს ((5 + 1) * 2)² = 144</div>
+
+                                <h3>ნაწილი 5: შექმენით მოდული (30 წთ)</h3>
+                                <p>დაპროექტეთ კალკულატორის მოდული, რომელიც:</p>
+                                <ul>
+                                    <li>ინახავს პრივატულ ისტორიას ოპერაციებისა</li>
+                                    <li>აქვს მეთოდები: add, subtract, multiply, divide</li>
+                                    <li>აქვს getHistory() მეთოდი</li>
+                                    <li>აქვს clearHistory() მეთოდი</li>
+                                    <li>იყენებს closure-ებს ინკაფსულაციისთვის</li>
+                                    <li>თითოეული ოპერაცია აბრუნებს შედეგს</li>
+                                </ul>
+
+                                <h3>ბონუს გამოწვევა: 🏆 (არჩევითი, +20 ქულა)</h3>
+                                <p>შექმენით <strong>debounce</strong> ფუნქცია closure-ების გამოყენებით:</p>
+                                <div class="code-block">// Debounce აყოვნებს ფუნქციის შესრულებას მანამ, სანამ wait
+                                    მილიწამი
+                                    // არ გავა ბოლო გამოძახებიდან
+
+                                    function debounce(func, wait) {
+                                    // თქვენი განხორციელება
+                                    // გამოიყენეთ closure timeout-ის შესანახად
+                                    }
+
+                                    // ტესტი:
+                                    const expensiveOperation = debounce(() => {
+                                    console.log("ძიება...");
+                                    }, 500);
+
+                                    // სიმულირეთ სწრაფი გამოძახებები (როგორც ძიების ველში აკრეფა)
+                                    expensiveOperation(); // არ უნდა დაიბეჭდოს
+                                    expensiveOperation(); // არ უნდა დაიბეჭდოს
+                                    expensiveOperation(); // უნდა დაიბეჭდოს 500მწ-ის შემდეგ</div>
+
+                                <h3>წარდგენის წესები:</h3>
+                                <ul>
+                                    <li>შექმენით ერთი HTML ფაილი ყველა გადაწყვეტით</li>
+                                    <li>დააკომენტარეთ თქვენი კოდი და ახსენით თქვენი მიდგომა</li>
+                                    <li>ტესტი გაუკეთეთ ყველა ფუნქციას და ჩართეთ გამოყენების მაგალითები</li>
+                                    <li>უპასუხეთ ქვიზის კითხვებს ახსნებით</li>
+                                    <li>ბონუსი: მოაწყვეთ HTML გვერდს შედეგების ლამაზად ჩვენებისთვის</li>
+                                </ul>
+                            </div>
+                        </div>
+                </div>
+            </div>
+        </div>
+</body>
+
+</html>
